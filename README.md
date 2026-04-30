@@ -20,18 +20,32 @@
 
 ## Задание 1 — Keycloak + Frontend
 
-### 1) Поднять сервисы задания 1
+### 1) Добавить env-файл для фронта
+
+Перед запуском необходимо создать файл:
+- `cloned/frontend/.env` (именно по этому пути)
+
+Содержимое:
+
+```env
+REACT_APP_API_URL=http://localhost:8000
+REACT_APP_KEYCLOAK_URL=http://localhost:8080
+REACT_APP_KEYCLOAK_REALM=reports-realm
+REACT_APP_KEYCLOAK_CLIENT_ID=reports-frontend
+```
+
+### 2) Поднять сервисы задания 1
 
 Из корня проекта:
 
 ```bash
-docker compose -f result/cloned/docker-compose.yaml up -d --build
+docker compose -f ./cloned/docker-compose.yaml up -d --build
 ```
 
 Проверить статус:
 
 ```bash
-docker compose -f result/cloned/docker-compose.yaml ps
+docker compose -f ./cloned/docker-compose.yaml ps
 ```
 
 Ожидаемо:
@@ -39,14 +53,14 @@ docker compose -f result/cloned/docker-compose.yaml ps
 - `keycloak` — **healthy**
 - `frontend` — **Up**
 
-### 2) Проверить Keycloak
+### 3) Проверить Keycloak
 
 - **Keycloak**: `http://localhost:8080`
 - Вход в админку:
   - **realm**: `master`
   - **login / password**: `admin` / `admin`
 
-### 3) Проверить авторизацию во фронте
+### 4) Проверить авторизацию во фронте
 
 - **Frontend**: `http://localhost:3000`
 - Нажать **Login**
@@ -69,7 +83,7 @@ docker compose -f result/cloned/docker-compose.yaml ps
 ### 1) Поднять сервисы задания 2
 
 ```bash
-docker compose -f result/task2/docker-compose.yaml up -d --build
+docker compose -f ./task2/docker-compose.yaml up -d --build
 ```
 
 Примечание:
@@ -77,13 +91,13 @@ docker compose -f result/task2/docker-compose.yaml up -d --build
 - Если после запуска `http://localhost:8000/health` ещё недоступен, подожди 10–30 секунд и проверь статусы:
 
 ```bash
-docker compose -f result/task2/docker-compose.yaml ps
+docker compose -f ./task2/docker-compose.yaml ps
 ```
 
 Проверить статус:
 
 ```bash
-docker compose -f result/task2/docker-compose.yaml ps
+docker compose -f ./task2/docker-compose.yaml ps
 ```
 
 ### 2) Быстрые health-check’и
@@ -102,7 +116,7 @@ docker compose -f result/task2/docker-compose.yaml ps
 Если витрина/водяной знак не заполнены, выгрузка может быть пустой или API может сообщать, что mart не готов.
 
 Примечание по инициализации ClickHouse:
-- при старте задания 2 автоматически выполняется init SQL (`result/task2/init/clickhouse/01-init.sql`) через одноразовый сервис `clickhouse-init`,
+- при старте задания 2 автоматически выполняется init SQL (`./task2/init/clickhouse/01-init.sql`) через одноразовый сервис `clickhouse-init`,
   который создаёт БД `bionic` и таблицы витрины.
 
 ### 4) Скачать CSV из фронта
@@ -127,10 +141,10 @@ docker compose -f result/task2/docker-compose.yaml ps
 Остановить оба стека и удалить volumes:
 
 ```bash
-docker compose -f result/task2/docker-compose.yaml down -v
-docker compose -f result/cloned/docker-compose.yaml down -v
+docker compose -f task2/docker-compose.yaml down -v
+docker compose -f cloned/docker-compose.yaml down -v
 ```
 
 Поднять заново в порядке:
-1) `result/cloned`
-2) `result/task2`
+1) `cloned`
+2) `task2`
