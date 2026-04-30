@@ -1,0 +1,72 @@
+<mxfile host="65bd71144e">
+    <diagram id="bionicpro-task1-c4" name="BionicPRO - Task1 - C4 (Auth)">
+        <mxGraphModel dx="789" dy="494" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="boundary-eu" value="Региональный контур (страна представительства)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeWidth=2;fillColor=#f8f9fa;strokeColor=#6c757d;verticalAlign=top;spacingTop=10;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="40" width="840" height="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="boundary-core" value="Центральный контур BionicPRO (RU / core)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;strokeWidth=2;fillColor=#fff3cd;strokeColor=#856404;verticalAlign=top;spacingTop=10;" parent="1" vertex="1">
+                    <mxGeometry x="1140" y="40" width="740" height="540" as="geometry"/>
+                </mxCell>
+                <mxCell id="web-frontend" value="Web Frontend (Reports UI)&#10;React SPA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f1ff;strokeColor=#0d6efd;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="90" width="220" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="mobile-app" value="Mobile App&#10;(Android/iOS)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e7f1ff;strokeColor=#0d6efd;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="210" width="220" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="bff" value="BFF / API Gateway&#10;(session cookie, no IdP tokens to browser)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1e7dd;strokeColor=#198754;" parent="1" vertex="1">
+                    <mxGeometry x="490" y="140" width="360" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="regional-keycloak" value="Keycloak (Regional)&#10;OIDC Provider + Identity Broker&#10;PKCE for public clients" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8d7da;strokeColor=#dc3545;" parent="1" vertex="1">
+                    <mxGeometry x="490" y="270" width="360" height="100" as="geometry"/>
+                </mxCell>
+                <mxCell id="external-idp" value="External IdP (Country-specific)&#10;OIDC/SAML" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8d7da;strokeColor=#dc3545;" parent="1" vertex="1">
+                    <mxGeometry x="490" y="415" width="360" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="account-source" value="External Account Source&#10;(Directory/HR/Local IAM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#6c757d;" parent="1" vertex="1">
+                    <mxGeometry x="50" y="415" width="220" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="core-services" value="Core BionicPRO Services&#10;(CRM / Reports API / etc.)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#856404;" parent="1" vertex="1">
+                    <mxGeometry x="1150" y="140" width="320" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="core-data" value="Core Data Stores&#10;(PostgreSQL, ClickHouse, ...)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#856404;" parent="1" vertex="1">
+                    <mxGeometry x="1570" y="140" width="300" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="regional-medical" value="Regional Medical/Telemetry Data&#10;(локальное хранение по требованиям)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8f9fa;strokeColor=#6c757d;" parent="1" vertex="1">
+                    <mxGeometry x="1180" y="270" width="660" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="e1" value="HTTPS" style="endArrow=block;html=1;strokeColor=#0d6efd;" parent="1" source="web-frontend" target="bff" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e2" value="HTTPS" style="endArrow=block;html=1;strokeColor=#0d6efd;" parent="1" source="mobile-app" target="bff" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e3" value="OIDC Auth Code + PKCE (S256)" style="endArrow=block;html=1;strokeColor=#dc3545;" parent="1" source="bff" target="regional-keycloak" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e4" value="Broker / federation" style="endArrow=block;html=1;strokeColor=#dc3545;" parent="1" source="regional-keycloak" target="external-idp" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e5" value="User/account lookup (local)" style="endArrow=block;html=1;strokeColor=#6c757d;" parent="1" source="external-idp" target="account-source" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e6" value="API calls (backend-to-backend)" style="endArrow=block;html=1;strokeColor=#198754;" parent="1" source="bff" target="core-services" edge="1">
+                    <mxGeometry x="0.0667" y="5" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e7" value="data access" style="endArrow=block;html=1;strokeColor=#856404;" parent="1" source="core-services" target="core-data" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="e8" value="regional storage" style="endArrow=block;html=1;strokeColor=#6c757d;" parent="1" source="core-services" target="regional-medical" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="note1" value="Ключевая идея: браузеру не выдаём токены внешнего IdP.&#10;Frontend работает через BFF (сессия HttpOnly cookie),&#10;а обмен/хранение токенов происходит на бекенде/в Keycloak (broker)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0d6efd;" parent="1" vertex="1">
+                    <mxGeometry x="1180" y="400" width="660" height="150" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
